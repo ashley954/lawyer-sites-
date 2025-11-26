@@ -7,114 +7,47 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 
 const blogPosts = [
-  // Bankruptcy Topics
   {
-    category: "Bankruptcy",
-    title: "Will Bankruptcy Erase All My Debts?",
-    excerpt: "Understanding which debts can and cannot be discharged in Chapter 7 and Chapter 13 bankruptcy.",
-    date: "March 15, 2024",
-    slug: "/blog/will-bankruptcy-erase-all-debts",
+    category: "About",
+    title: "Introduction to Erin McArdle Law",
+    excerpt: "Learn about Erin McArdle's unique experience as both a former prosecutor and someone who faced criminal charges, giving her unparalleled insight into defending your case.",
+    date: "November 25, 2024",
+    slug: "/blog/introduction-to-erin-mcardle-law",
     readTime: "5 min read"
   },
   {
-    category: "Bankruptcy",
-    title: "Chapter 7 vs Chapter 13: Which Is Right for You?",
-    excerpt: "Compare the two most common bankruptcy types and learn which option best fits your financial situation.",
-    date: "March 10, 2024",
-    slug: "/blog/chapter-7-vs-chapter-13",
-    readTime: "7 min read"
-  },
-  {
-    category: "Bankruptcy",
-    title: "How Bankruptcy Affects Your Home, Car, and Assets",
-    excerpt: "Learn about Tennessee bankruptcy exemptions and what property you can keep when filing.",
-    date: "March 5, 2024",
-    slug: "/blog/bankruptcy-affects-assets",
-    readTime: "6 min read"
-  },
-  {
-    category: "Bankruptcy",
-    title: "Does Bankruptcy Stop Foreclosure in Tennessee?",
-    excerpt: "How the automatic stay and Chapter 13 can save your home from foreclosure.",
-    date: "February 28, 2024",
-    slug: "/blog/bankruptcy-stop-foreclosure-tennessee",
-    readTime: "5 min read"
-  },
-  // SSDI Topics
-  {
-    category: "Disability",
-    title: "What to Do If SSDI Is Denied",
-    excerpt: "Step-by-step guide to appealing a Social Security Disability denial and winning benefits.",
-    date: "March 12, 2024",
-    slug: "/blog/what-to-do-ssdi-denied",
+    category: "Personal Injury",
+    title: "What Falls Under Personal Injury Law? The 5 Most Common Cases",
+    excerpt: "Understanding auto accidents, medical malpractice, product liability, slip and falls, and wrongful death claims in Tennessee.",
+    date: "November 25, 2024",
+    slug: "/blog/personal-injury-law-5-common-cases",
     readTime: "8 min read"
   },
   {
-    category: "Disability",
-    title: "SSDI Application Timeline in Tennessee",
-    excerpt: "How long does the disability process take? Realistic timelines for each stage of SSDI claims.",
-    date: "March 8, 2024",
-    slug: "/blog/ssdi-timeline-tennessee",
-    readTime: "6 min read"
-  },
-  {
-    category: "Disability",
-    title: "Common Mistakes in SSDI Appeals",
-    excerpt: "Avoid these critical errors that lead to denied disability appeals and lost benefits.",
-    date: "March 3, 2024",
-    slug: "/blog/common-ssdi-appeal-mistakes",
+    category: "Criminal Defense",
+    title: "Can a Lawyer Represent a Family Member in Criminal Court?",
+    excerpt: "Exploring the benefits and downsides of having a family member represent you in criminal court, and when it's the right choice.",
+    date: "November 25, 2024",
+    slug: "/blog/family-member-representation",
     readTime: "7 min read"
   },
   {
-    category: "Disability",
-    title: "Difference Between SSDI and SSI",
-    excerpt: "Understanding the key differences between Social Security Disability Insurance and Supplemental Security Income.",
-    date: "February 25, 2024",
-    slug: "/blog/ssdi-vs-ssi-difference",
-    readTime: "5 min read"
-  },
-  // Personal Injury Topics
-  {
-    category: "Personal Injury",
-    title: "What to Do Immediately After a Car Accident in Tennessee",
-    excerpt: "Critical steps to take at the accident scene to protect your health and legal rights.",
-    date: "March 14, 2024",
-    slug: "/blog/after-car-accident-tennessee",
+    category: "Criminal Defense",
+    title: "How to Find a Good Criminal Defense Attorney",
+    excerpt: "Five essential tips for choosing the right criminal defense attorney, from responsiveness to local court experience and transparent billing.",
+    date: "November 25, 2024",
+    slug: "/blog/find-good-criminal-defense-attorney",
     readTime: "6 min read"
-  },
-  {
-    category: "Personal Injury",
-    title: "Slip & Fall Claims: What You Must Prove",
-    excerpt: "The legal elements required to win a premises liability case in Tennessee.",
-    date: "March 7, 2024",
-    slug: "/blog/slip-fall-what-to-prove",
-    readTime: "7 min read"
-  },
-  {
-    category: "Personal Injury",
-    title: "How Long Do You Have to File a Personal Injury Claim in Tennessee?",
-    excerpt: "Understanding Tennessee's statute of limitations for injury lawsuits.",
-    date: "March 1, 2024",
-    slug: "/blog/tennessee-injury-statute-limitations",
-    readTime: "5 min read"
-  },
-  {
-    category: "Personal Injury",
-    title: "How Much Is My Injury Case Worth?",
-    excerpt: "Factors that determine personal injury settlement and verdict values in Tennessee.",
-    date: "February 22, 2024",
-    slug: "/blog/injury-case-value-calculator",
-    readTime: "8 min read"
   },
 ];
 
-const categories = ["All", "Bankruptcy", "Disability", "Personal Injury"];
+const categories = ["All", "About", "Criminal Defense", "Personal Injury"];
 
 const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const filteredPosts = selectedCategory === "All" 
-    ? blogPosts 
+  const filteredPosts = selectedCategory === "All"
+    ? blogPosts
     : blogPosts.filter(post => post.category === selectedCategory);
 
   return (
@@ -128,7 +61,7 @@ const Blog = () => {
                 Legal Resources & Blog
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed">
-                Expert insights on bankruptcy, disability, and personal injury law
+                Expert insights on criminal defense, juvenile law, family law, and personal injury
               </p>
             </div>
           </div>

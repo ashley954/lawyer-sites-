@@ -1,69 +1,85 @@
 import { Card } from "@/components/ui/card";
-import { Scale, Users, Car, Home, Briefcase, Heart } from "lucide-react";
+import { Scale, Users, Car, Briefcase, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const practiceAreas = [
   {
-    icon: Scale,
-    title: "Bankruptcy",
-    description: "Quick, compassionate bankruptcy relief through Chapter 7 and Chapter 13. Stop foreclosure and eliminate debt.",
-    link: "/bankruptcy",
+    icon: Briefcase,
+    title: "Criminal Defense",
+    description: "Aggressive defense protecting your rights and freedom. Handling all criminal matters.",
+    link: "/criminal-defense",
   },
   {
-    icon: Heart,
-    title: "Social Security Disability",
-    description: "Fight SSDI denials efficiently and get the disability benefits you deserve.",
-    link: "/disability",
+    icon: Users,
+    title: "Juvenile Law",
+    description: "Protecting the future of your children with experienced legal guidance.",
+    link: "/juvenile-law",
+  },
+  {
+    icon: Scale,
+    title: "Family Law",
+    description: "Compassionate guidance through divorce, custody, and family matters.",
+    link: "/family-law",
   },
   {
     icon: Car,
     title: "Personal Injury",
-    description: "Maximum compensation for auto accidents, slip & falls, and workplace injuries. We keep you informed every step.",
+    description: "Maximum compensation for accidents and injuries. We keep you informed every step.",
     link: "/personal-injury",
-  },
-  {
-    icon: Users,
-    title: "Family Law",
-    description: "Compassionate guidance through divorce, custody, and family matters with honest advice.",
-    link: "/family-law",
-  },
-  {
-    icon: Briefcase,
-    title: "Criminal Defense",
-    description: "Aggressive defense protecting your rights and freedom. Fast action at every stage.",
-    link: "/criminal-defense",
-  },
-  {
-    icon: Home,
-    title: "Business Law",
-    description: "Strategic counsel for contracts, disputes, and business formation.",
-    link: "/business-law",
   },
 ];
 
 export const PracticeAreas = () => {
   return (
-    <section className="py-24 bg-muted/30">
-      <div className="container px-4 mx-auto">
-        <div className="text-center mb-16 fade-in">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">Areas of Practice</h2>
+    <section className="py-24 bg-gradient-to-b from-background to-muted relative overflow-hidden">
+      {/* Background Decoration */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary rounded-full blur-3xl" />
+      </div>
+
+      <div className="container px-4 mx-auto relative z-10">
+        <div className="text-center mb-16 animate-fade-in">
+          <h2 className="text-4xl md:text-5xl font-bold font-display mb-4 text-foreground">
+            Areas of Practice
+          </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Comprehensive legal services tailored to your unique needs
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {practiceAreas.map((area, index) => (
-            <Link key={index} to={area.link}>
-              <Card 
-                className="p-8 hover-lift cursor-pointer border-border/50 bg-card backdrop-blur-sm h-full"
-                style={{ animationDelay: `${index * 0.1}s` }}
+            <Link
+              key={index}
+              to={area.link}
+              className="group animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <Card
+                className="p-8 cursor-pointer border-2 border-border bg-card hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10 h-full relative overflow-hidden"
               >
-                <div className="mb-6 inline-flex p-4 rounded-xl bg-accent/10">
-                  <area.icon className="h-8 w-8 text-accent" />
+                {/* Gold Accent on Hover */}
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+
+                {/* Icon */}
+                <div className="mb-6 inline-flex p-4 rounded-2xl bg-primary/10 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
+                  <area.icon className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-2xl font-semibold mb-3">{area.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{area.description}</p>
+
+                {/* Content */}
+                <h3 className="text-2xl font-bold font-display mb-3 text-foreground group-hover:text-primary transition-colors">
+                  {area.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed mb-4">
+                  {area.description}
+                </p>
+
+                {/* Arrow Link */}
+                <div className="flex items-center text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                  Learn More
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-2 transition-transform duration-300" />
+                </div>
               </Card>
             </Link>
           ))}

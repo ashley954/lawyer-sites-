@@ -54,10 +54,16 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-muted/30 scroll-mt-28 md:scroll-mt-32">
-      <div className="container px-4 mx-auto">
-        <div className="text-center mb-16 fade-in">
-          <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
+    <section id="contact" className="py-24 bg-gradient-to-b from-muted to-background scroll-mt-28 md:scroll-mt-32 relative overflow-hidden">
+      {/* Background Decoration */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary rounded-full blur-3xl" />
+      </div>
+
+      <div className="container px-4 mx-auto relative z-10">
+        <div className="text-center mb-16 animate-fade-in">
+          <h2 className="text-4xl md:text-5xl font-display font-bold mb-4 text-foreground">
             Ready to Get Started?
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -73,49 +79,49 @@ export const ContactSection = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium mb-2 text-foreground">First Name *</label>
-                    <Input 
-                      name="firstName" 
-                      placeholder="John" 
-                      required 
+                    <Input
+                      name="firstName"
+                      placeholder="John"
+                      required
                       className="h-12 rounded-lg"
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2 text-foreground">Last Name *</label>
-                    <Input 
-                      name="lastName" 
-                      placeholder="Doe" 
-                      required 
+                    <Input
+                      name="lastName"
+                      placeholder="Doe"
+                      required
                       className="h-12 rounded-lg"
                     />
                   </div>
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-medium mb-2 text-foreground">Email *</label>
-                  <Input 
-                    name="email" 
-                    type="email" 
-                    placeholder="john.doe@example.com" 
-                    required 
+                  <Input
+                    name="email"
+                    type="email"
+                    placeholder="john.doe@example.com"
+                    required
                     className="h-12 rounded-lg"
                   />
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-medium mb-2 text-foreground">Phone Number *</label>
-                  <Input 
-                    name="phone" 
-                    type="tel" 
-                    placeholder="(423) 555-0123" 
-                    required 
+                  <Input
+                    name="phone"
+                    type="tel"
+                    placeholder="(423) 555-0123"
+                    required
                     className="h-12 rounded-lg"
                   />
                 </div>
-                
+
                 <div>
                   <label className="block text-sm font-medium mb-2 text-foreground">Tell Us About Your Case *</label>
-                  <Textarea 
+                  <Textarea
                     name="message"
                     placeholder="Share some details about your legal matter and how we can help you..."
                     className="min-h-40 rounded-lg resize-none"
@@ -123,16 +129,16 @@ export const ContactSection = () => {
                   />
                 </div>
 
-                <Button 
-                  type="submit" 
-                  size="lg" 
-                  variant="hero" 
-                  className="w-full h-14 text-lg rounded-lg" 
+                <Button
+                  type="submit"
+                  size="lg"
+                  variant="hero"
+                  className="w-full h-14 text-lg rounded-lg"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? "Sending..." : "Get Your Free Consultation"}
                 </Button>
-                
+
                 <p className="text-sm text-muted-foreground text-center">
                   By submitting, you agree to our Terms of Service and Privacy Policy
                 </p>
@@ -144,7 +150,7 @@ export const ContactSection = () => {
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-gradient-to-br from-accent/10 to-primary/5 rounded-2xl p-8 border border-accent/20">
               <h3 className="text-2xl font-bold mb-6">Get In Touch</h3>
-              
+
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
                   <div className="p-3 rounded-xl bg-background/80 shadow-sm">
@@ -152,8 +158,8 @@ export const ContactSection = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">Call us now</p>
-                    <a href="tel:+14235550123" className="text-lg font-semibold text-foreground hover:text-accent transition-colors">
-                      (423) 555-0123
+                    <a href="tel:423-328-7991" className="text-lg font-semibold text-foreground hover:text-accent transition-colors">
+                      (423) 328-7991
                     </a>
                   </div>
                 </div>
@@ -164,8 +170,8 @@ export const ContactSection = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">Email us</p>
-                    <a href="mailto:info@premierlaw.com" className="text-lg font-semibold text-foreground hover:text-accent transition-colors break-all">
-                      info@premierlaw.com
+                    <a href="mailto:erinmcardlelaw@gmail.com" className="text-lg font-semibold text-foreground hover:text-accent transition-colors break-all">
+                      erinmcardlelaw@gmail.com
                     </a>
                   </div>
                 </div>
@@ -177,8 +183,8 @@ export const ContactSection = () => {
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">Visit us</p>
                     <address className="not-italic text-foreground/90">
-                      123 Main Street<br />
-                      Johnson City, TN 37601
+                      3107 W. Market Street, Suite 1<br />
+                      Johnson City, TN 37604
                     </address>
                   </div>
                 </div>
@@ -189,7 +195,7 @@ export const ContactSection = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">Office hours</p>
-                    <p className="text-foreground/90">Mon-Fri: 9AM-5PM</p>
+                    <p className="text-foreground/90">Mon-Fri: 8:30AM-5PM</p>
                     <p className="text-sm text-muted-foreground mt-1">
                       Emergency appointments available
                     </p>

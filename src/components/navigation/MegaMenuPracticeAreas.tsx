@@ -1,48 +1,36 @@
-import { Scale, Briefcase, Users, Home, Heart, Gavel } from "lucide-react";
+import { Briefcase, Users, Scale, Car } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const practiceAreas = [
   {
-    icon: Scale,
-    title: "Bankruptcy",
-    description: "Chapter 7 & 13 debt relief solutions",
-    link: "/bankruptcy",
-  },
-  {
     icon: Briefcase,
-    title: "Personal Injury",
-    description: "Get compensation for your injuries",
-    link: "/personal-injury",
+    title: "Criminal Defense",
+    description: "Aggressive defense protecting your rights",
+    link: "/criminal-defense",
   },
   {
     icon: Users,
-    title: "Disability",
-    description: "SSDI & SSI claims assistance",
-    link: "/disability",
+    title: "Juvenile Law",
+    description: "Protecting the future of your children",
+    link: "/juvenile-law",
   },
   {
-    icon: Home,
+    icon: Scale,
     title: "Family Law",
-    description: "Divorce, custody & support matters",
+    description: "Compassionate guidance through family matters",
     link: "/family-law",
   },
   {
-    icon: Heart,
-    title: "Estate Planning",
-    description: "Wills, trusts & probate services",
-    link: "/estate-planning",
-  },
-  {
-    icon: Gavel,
-    title: "Criminal Defense",
-    description: "Experienced legal representation",
-    link: "/criminal-defense",
+    icon: Car,
+    title: "Personal Injury",
+    description: "Maximum compensation for your injuries",
+    link: "/personal-injury",
   },
 ];
 
 export const MegaMenuPracticeAreas = () => {
   return (
-    <div className="w-[600px] p-4">
+    <div className="w-[480px] p-4">
       <div className="grid grid-cols-2 gap-3">
         {practiceAreas.map((area) => (
           <Link

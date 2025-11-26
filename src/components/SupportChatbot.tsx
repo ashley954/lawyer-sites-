@@ -30,7 +30,7 @@ export const SupportChatbot = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hi! I'm here to help you navigate our website and answer questions about Premier Law. How can I assist you today?",
+      content: "Hi! I'm here to help you navigate our website and answer questions about Erin McArdle Law. How can I assist you today?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -79,7 +79,7 @@ export const SupportChatbot = () => {
 
       // Remove the form message and add confirmation
       setMessages((prev) => prev.filter(msg => msg.role !== "form"));
-      
+
       const confirmationMessage: Message = {
         role: "assistant",
         content: `Thank you, ${contactForm.name}! I've received your information. Someone from our team will reach out to you at ${contactForm.email} or ${contactForm.phone} soon${contactForm.message ? " regarding: " + contactForm.message : ""}. Is there anything else I can help you with?`,
@@ -114,7 +114,7 @@ export const SupportChatbot = () => {
       if (error) throw error;
 
       const choice = data.choices?.[0];
-      
+
       if (choice?.message?.content) {
         const assistantMessage: Message = {
           role: "assistant",
@@ -239,16 +239,14 @@ export const SupportChatbot = () => {
               </div>
             ) : (
               <div
-                className={`flex flex-col ${
-                  message.role === "user" ? "items-end" : "items-start"
-                }`}
+                className={`flex flex-col ${message.role === "user" ? "items-end" : "items-start"
+                  }`}
               >
                 <div
-                  className={`max-w-[80%] rounded-lg p-3 ${
-                    message.role === "user"
+                  className={`max-w-[80%] rounded-lg p-3 ${message.role === "user"
                       ? "bg-accent text-accent-foreground"
                       : "bg-muted text-foreground"
-                  }`}
+                    }`}
                 >
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                 </div>

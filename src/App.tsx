@@ -30,6 +30,10 @@ import CriminalDefense from "./pages/CriminalDefense";
 import BusinessLaw from "./pages/BusinessLaw";
 import EstatePlanning from "./pages/EstatePlanning";
 import MedicalMalpractice from "./pages/MedicalMalpractice";
+import JuvenileLaw from "./pages/JuvenileLaw";
+import MyStory from "./pages/about/MyStory";
+import MyQualifications from "./pages/about/MyQualifications";
+import Summary from "./pages/about/Summary";
 import JohnsonCityBankruptcy from "./pages/locations/JohnsonCityBankruptcy";
 import BristolBankruptcy from "./pages/locations/BristolBankruptcy";
 import KingsportBankruptcy from "./pages/locations/KingsportBankruptcy";
@@ -40,6 +44,7 @@ import JohnsonCityPersonalInjury from "./pages/locations/JohnsonCityPersonalInju
 import BristolPersonalInjury from "./pages/locations/BristolPersonalInjury";
 import KingsportPersonalInjury from "./pages/locations/KingsportPersonalInjury";
 import Blog from "./pages/Blog";
+import Testimonials from "./pages/Testimonials";
 import SuccessStories from "./pages/SuccessStories";
 import BankruptcyCalculator from "./pages/BankruptcyCalculator";
 import DisabilityAssessment from "./pages/DisabilityAssessment";
@@ -49,6 +54,10 @@ import TermsOfService from "./pages/TermsOfService";
 import Sitemap from "./pages/Sitemap";
 import OurProcess from "./pages/OurProcess";
 import CostAndFees from "./pages/CostAndFees";
+import IntroductionToErinMcardleLaw from "./pages/blog/IntroductionToErinMcardleLaw";
+import PersonalInjuryLaw from "./pages/blog/PersonalInjuryLaw";
+import FamilyMemberRepresentation from "./pages/blog/FamilyMemberRepresentation";
+import FindGoodCriminalDefenseAttorney from "./pages/blog/FindGoodCriminalDefenseAttorney";
 import { SupportChatbot } from "@/components/SupportChatbot";
 
 const queryClient = new QueryClient();
@@ -101,6 +110,10 @@ const App = () => (
             <Route path="/personal-injury/workplace-injuries" element={<WorkplaceInjuries />} />
             <Route path="/personal-injury/wrongful-death" element={<WrongfulDeath />} />
             <Route path="/family-law" element={<FamilyLaw />} />
+            <Route path="/juvenile-law" element={<JuvenileLaw />} />
+            <Route path="/about/my-story" element={<MyStory />} />
+            <Route path="/about/qualifications" element={<MyQualifications />} />
+            <Route path="/about/summary" element={<Summary />} />
             <Route path="/criminal-defense" element={<CriminalDefense />} />
             <Route path="/business-law" element={<BusinessLaw />} />
             <Route path="/estate-planning" element={<EstatePlanning />} />
@@ -115,6 +128,11 @@ const App = () => (
             <Route path="/locations/bristol/personal-injury" element={<BristolPersonalInjury />} />
             <Route path="/locations/kingsport/personal-injury" element={<KingsportPersonalInjury />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/introduction-to-erin-mcardle-law" element={<IntroductionToErinMcardleLaw />} />
+            <Route path="/blog/personal-injury-law-5-common-cases" element={<PersonalInjuryLaw />} />
+            <Route path="/blog/family-member-representation" element={<FamilyMemberRepresentation />} />
+            <Route path="/blog/find-good-criminal-defense-attorney" element={<FindGoodCriminalDefenseAttorney />} />
+            <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/success-stories" element={<SuccessStories />} />
             <Route path="/bankruptcy-calculator" element={<BankruptcyCalculator />} />
             <Route path="/disability-assessment" element={<DisabilityAssessment />} />
